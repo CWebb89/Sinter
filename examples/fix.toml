@@ -1,0 +1,15 @@
+schema_version = 1
+id = "fix"
+objective_id = "answer"
+
+[scope]
+allowed_paths = ["src"]
+protected_paths = ["tests"]
+allow_dependency_changes = false
+
+[[checks]]
+id = "exact-answer"
+program = "grep"
+args = ["-Fxq", "42", "src/answer"]
+timeout_secs = 5
+required = true
